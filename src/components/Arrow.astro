@@ -1,0 +1,6 @@
+---
+// One arrow drawn as SVG, so it lines up the same in every font and every browser.
+const { dir = 'right', size = 16 } = Astro.props;
+const paths = { right: 'M4 12h15M13 6l6 6-6 6', left: 'M20 12H5M11 6l-6 6 6 6', up: 'M7 17L17 7M8 7h9v9' };
+---
+<svg class="arr" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d={paths[dir]} /></svg>

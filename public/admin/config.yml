@@ -1,0 +1,53 @@
+# Decap CMS: add projects and client testimonials from /admin without touching code.
+# Before it works online you must set up GitHub sign-in (see README, "Content admin").
+backend:
+  name: github
+  repo: A7medmos6afa/Portfolio_Website
+  branch: main
+  # base_url: https://YOUR-OAUTH-PROXY.example   # required for GitHub login on Cloudflare Pages
+
+media_folder: public/uploads
+public_folder: /uploads
+publish_mode: simple
+locale: en
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Client, name: client, widget: string, required: false }
+      - { label: Category, name: category, widget: string, hint: "Used for the filter on the Work page, e.g. Web & software, Security, AI." }
+      - { label: Summary, name: summary, widget: text, hint: "One sentence shown on the card." }
+      - { label: Year, name: year, widget: number, value_type: int, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image }, required: false }
+      - { label: Services, name: services, widget: list, required: false }
+      - { label: Results, name: results, widget: list, required: false, hint: "Only measurable results the client has approved." }
+      - { label: Live URL, name: url, widget: string, required: false }
+      - { label: Show on home page, name: featured, widget: boolean, default: false }
+      - { label: Order (lower shows first), name: order, widget: number, value_type: int, default: 100 }
+      - { label: Draft (hidden on the live site), name: draft, widget: boolean, default: false }
+      - { label: Case study, name: body, widget: markdown }
+
+  - name: testimonials
+    label: Client testimonials
+    label_singular: Testimonial
+    folder: src/content/testimonials
+    extension: md
+    create: true
+    slug: "{{name}}"
+    fields:
+      - { label: Quote, name: quote, widget: text }
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, required: false }
+      - { label: Company, name: company, widget: string, required: false }
+      - { label: Photo, name: avatar, widget: image, required: false }
+      - { label: Approved by the client to publish, name: approved, widget: boolean, default: false }
+      - { label: Draft, name: draft, widget: boolean, default: false }

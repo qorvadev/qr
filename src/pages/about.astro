@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { PROCESS } from '../data/services';
+---
+<Base title="About" description="QORVA is a digital studio in Cairo that builds, secures and maintains websites, software and systems.">
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal><p class="eyebrow">About</p></div>
+      <div>
+        <h1 class="h1" style="font-size:clamp(40px,5.6vw,80px);margin-bottom:32px" data-reveal>We're a digital studio based in Cairo.</h1>
+        <p class="lead" data-reveal>QORVA brings together people who work in engineering, design, security, data and marketing. When a project needs more than one of those, you deal with a single team instead of coordinating several suppliers.</p>
+        <p class="lead" style="margin-top:20px" data-reveal>Sometimes the job is a website that explains what you do. Sometimes it's an internal tool, an automation that saves a few hours a week, or a security check before a launch.</p>
+        <div class="values">
+          <div data-reveal><h3>We say what we think</h3><p>If an idea won't work, or costs more than it's worth, we'll tell you before you pay for it.</p></div>
+          <div data-reveal style="--d:1"><h3>We keep you updated</h3><p>You see work in progress, not only the finished result.</p></div>
+          <div data-reveal style="--d:2"><h3>We document what we build</h3><p>So you, or someone else, can maintain it later.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section process-section" aria-labelledby="process-title">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>How we work</p>
+      <div class="process" data-process>
+        <div class="process-stick">
+          <div class="dial-wrap">
+            <svg class="dial" viewBox="0 0 1000 520" aria-hidden="true" data-dial>
+              <defs>
+                <linearGradient id="tick-glass" x1="0" y1="0" x2="0" y2="1"><stop class="tg-0" offset="0" /><stop class="tg-1" offset="0.5" /><stop class="tg-2" offset="1" /></linearGradient>
+                <linearGradient id="tick-glass-lit" x1="0" y1="0" x2="0" y2="1"><stop class="tgl-0" offset="0" /><stop class="tgl-1" offset="0.5" /><stop class="tgl-2" offset="1" /></linearGradient>
+              </defs>
+            </svg>
+            <div class="process-copy">
+              <h2 class="process-label" id="process-title">How a project runs</h2>
+              <ol class="process-steps">
+                {PROCESS.map((s, i) => (
+                  <li class={i === 0 ? 'is-active' : ''} data-step>
+                    <span class="step-count">{s.n} / 04</span>
+                    <h3 class="step-name">{s.t}</h3>
+                    <p class="step-desc">{s.d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

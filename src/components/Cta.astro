@@ -1,0 +1,14 @@
+---
+import { SITE } from '../config/site';
+import Arrow from './Arrow.astro';
+---
+<section class="section dark cta cta-band">
+  <div class="wrap">
+    <h2 class="h1" data-reveal>Let's talk about<br />your project.</h2>
+    <p class="lead" style="margin-bottom:40px" data-reveal>Send us a few details and we'll reply with questions or a next step. If it's easier, message us on WhatsApp.</p>
+    <div class="cta-row" data-reveal>
+      <a class="btn" href="/contact/">Start a project <Arrow /></a>
+      <a class="link" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp <Arrow dir="up" /></a>
+    </div>
+  </div>
+</section>

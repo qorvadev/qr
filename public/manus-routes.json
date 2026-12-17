@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {"path":"/", "title":"QORVA"},
+    {"path":"/about/", "title":"About — QORVA"},
+    {"path":"/services/", "title":"Services — QORVA"},
+    {"path":"/work/", "title":"Work — QORVA"},
+    {"path":"/contact/", "title":"Contact — QORVA"}
+  ]
+}

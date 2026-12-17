@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { SITE } from '../config/site';
+import { FAQ } from '../data/services';
+const areas = ['Website or software', 'AI or automation', 'Cybersecurity', 'Data or analytics', 'SEO or growth', 'Network or infrastructure', 'Not sure yet'];
+const times = ['As soon as possible', 'In the next 2 to 4 weeks', 'In the next 1 to 3 months', 'Just exploring'];
+---
+<Base title="Contact" description="Tell QORVA about your project, or message the team directly.">
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h1 class="h1" style="font-size:clamp(44px,6vw,88px);margin-bottom:24px" data-reveal>Tell us about your project.</h1>
+        <p class="lead" data-reveal>Fill in what you can. We'll reply with questions or a next step. You can also message us directly.</p>
+        <div class="channels" data-reveal>
+          <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><Arrow dir="up" /></a>
+          {SITE.email && <a href={`mailto:${SITE.email}`}><span>{SITE.email}</span><Arrow dir="up" /></a>}
+        </div>
+      </div>
+      <form class="form" data-brief data-email={SITE.email} data-wa={SITE.whatsapp} novalidate data-reveal>
+        <fieldset>
+          <legend class="field" style="font-weight:800;font-size:15px;margin-bottom:12px">What do you need help with?</legend>
+          <div class="opts">{areas.map(a => <label class="opt"><input type="checkbox" name="service" value={a} /><span>{a}</span></label>)}</div>
+        </fieldset>
+        <div class="field"><label for="details">Tell us about it</label><textarea class="input" id="details" name="details" required placeholder="What are you building, or what are you trying to fix?"></textarea></div>
+        <div class="field"><label for="timeline">When would you like to start?</label>
+          <select class="input" id="timeline" name="timeline"><option value="">Choose one</option>{times.map(t => <option>{t}</option>)}</select></div>
+        <div class="field"><label for="name">Your name</label><input class="input" id="name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="handle">Phone or profile link (optional)</label><input class="input" id="handle" name="handle" autocomplete="off" /></div>
+        <button class="btn" type="submit">Send brief <Arrow /></button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-note">{SITE.email ? 'This opens your email app with the brief filled in, ready to send.' : 'This opens WhatsApp with the brief filled in, ready to send.'}</p>
+      </form>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap split">
+      <h2 class="h2" data-reveal>Common questions</h2>
+      <div class="faq" data-reveal>{FAQ.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>

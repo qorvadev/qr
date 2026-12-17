@@ -1,0 +1,143 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { SITE, NAV } from '../config/site';
+import { SERVICES } from '../data/services';
+import Arrow from '../components/Arrow.astro';
+
+const ICONS = {
+  ai: 'M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z',
+  security: 'M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3zM9.2 12l2 2 3.6-3.8',
+  web: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  data: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  seo: 'M11 4a7 7 0 105.2 11.7L21 21M11 4a7 7 0 017 7',
+  network: 'M12 3v5M12 16v5M5 12H3M21 12h-2M6.3 6.3L4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4M12 14a3 3 0 100-6 3 3 0 000 6zM12 20a3 3 0 100-6 3 3 0 000 6z',
+};
+
+interface Props { title?: string; description?: string; progress?: boolean; noindex?: boolean }
+const { title, description = SITE.description, progress = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, description: SITE.description, address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' } };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#F7F6F3" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap" />
+  <script is:inline>(function(h){h.classList.add('js','is-loading');setTimeout(function(){h.classList.remove('is-loading')},7000)})(document.documentElement);</script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <ClientRouter />
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark"><span style="--i:0">Q</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">V</span><span style="--i:4">A</span><span class="dot" style="--i:5">.</span></div>
+      <div class="loader-bar"><i></i></div>
+    </div>
+    <span class="loader-count"><b>0</b>%</span>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  {progress && <div class="progress" data-progress aria-hidden="true"></div>}
+  <header class="site-header" data-nav-bar transition:persist="header">
+    <div class="wrap in">
+      <a class="logo" href="/" aria-label="QORVA home">QORVA<i>.</i></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/"><span class="roll"><span>Home</span></span></a>
+        <div class="nav-group">
+          <button class="nav-drop" type="button" aria-expanded="false" aria-controls="nav-services" data-drop-toggle>
+            <span class="roll"><span>Services</span></span>
+            <svg class="nav-caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3.75 5 6.75l3-3"/></svg>
+          </button>
+          <div class="nav-pop" id="nav-services" data-drop>
+            <ul class="nav-pop-card">
+              {SERVICES.map(s => (
+                <li>
+                  <a class="nav-svc" href={`/services/#${s.id}`}>
+                    <span class="nav-svc-top">
+                      <span class="nav-svc-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[s.id]} /></svg>
+                      </span>
+                      <svg class="nav-svc-go" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+                    </span>
+                    <span class="nav-svc-name">{s.title}</span>
+                    <span class="nav-svc-sub">{s.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <a href="/work/"><span class="roll"><span>Work</span></span></a>
+        <a href="/about/"><span class="roll"><span>About</span></span></a>
+        <a href="/contact/"><span class="roll"><span>Contact</span></span></a>
+        <a class="nav-cta" href="/contact/"><span class="roll"><span>Start a project</span></span></a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn" href="/contact/">Start a project <Arrow /></a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap in">
+      <a class="logo" href="/" aria-label="QORVA home">QORVA<i>.</i></a>
+      <nav class="foot-nav" aria-label="Footer">{NAV.map(n => <a href={n.href}>{n.label}</a>)}</nav>
+      <span>© {new Date().getFullYear()} QORVA · {SITE.location}</span>
+    </div>
+  </footer>
+
+  <div class="cursor-pill" aria-hidden="true"></div>
+
+  <div id="chat-root" data-api={SITE.assistantApi} data-phone={SITE.whatsapp} transition:persist="chat">
+    <button class="chat-launcher" type="button" aria-label="Open QORVA Assistant. You can drag this button to move it." aria-expanded="false" aria-controls="chat-panel">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>
+      <span class="chat-tip" aria-hidden="true">Ask QORVA</span>
+    </button>
+    <aside class="chat-panel" id="chat-panel" aria-label="QORVA Assistant" aria-hidden="true">
+      <div class="chat-head">
+        <div class="chat-mark" aria-hidden="true">Q</div>
+        <div class="t"><b>QORVA Assistant</b><small>Ask about our services</small></div>
+        <span class="chat-lang" aria-hidden="true">EN / AR</span>
+        <button class="chat-close" type="button" aria-label="Close assistant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="chat-msgs" role="log" aria-live="polite" aria-label="Conversation with QORVA Assistant"></div>
+      <div class="chat-chips">
+        <button type="button" data-prompt="What services does QORVA offer?">Explore services</button>
+        <button type="button" data-prompt="How does your process work?">How we work</button>
+        <button type="button" data-prompt="I need to speak to your team.">Talk to the team</button>
+      </div>
+      <form class="chat-form">
+        <label class="sr-only" for="chat-input">Write your message</label>
+        <input id="chat-input" name="message" maxlength="500" autocomplete="off" placeholder="Type your question" required />
+        <button type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="chat-note">Answers are based on published QORVA information.</p>
+    </aside>
+  </div>
+
+  <script>
+    import '../scripts/site.js';
+    import '../scripts/waaw-ui.js';
+    import '../scripts/chat.js';
+  </script>
+</body>
+</html>

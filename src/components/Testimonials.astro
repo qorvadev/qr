@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS;
+const quotes = (await getCollection('testimonials')).filter(q => (q.data.approved || show) && (show || !q.data.draft));
+---
+{quotes.length > 0 && (
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>What clients say</p>
+      {quotes.slice(0, 1).map(q => (
+        <figure style="margin:28px 0 0" data-reveal>
+          <blockquote class="quote" style="margin:0">“{q.data.quote}”</blockquote>
+          <figcaption class="quote-by">{q.data.name}{q.data.role ? `, ${q.data.role}` : ''}{q.data.company ? `, ${q.data.company}` : ''}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

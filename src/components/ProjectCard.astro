@@ -1,0 +1,13 @@
+---
+const { project, i = 0 } = Astro.props;
+const d = project.data;
+const initial = (d.client && !d.client.startsWith('[') ? d.client : d.title).replace(/[^A-Za-z0-9\u0600-\u06FF]/g, '').charAt(0).toUpperCase() || 'Q';
+---
+<a class="card" href={`/work/${project.id}/`} data-cat={d.category} data-cursor="View" data-reveal style={`--d:${i}`}>
+  <div class="media">
+    {d.cover ? <img src={d.cover} alt="" loading="lazy" /> : <div class="ph" aria-hidden="true">{initial}</div>}
+  </div>
+  <p class="cat">{d.category}</p>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+</a>

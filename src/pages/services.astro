@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import { SERVICES } from '../data/services';
+---
+<Base title="Services" description="Websites and software, AI and automation, cybersecurity, data and analytics, SEO and infrastructure from QORVA.">
+  <section class="section svc-section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-reveal>What we do</p>
+          <h1 class="h3" data-reveal style="--d:1">Services.<br /><span class="tone">One team for all of it.</span></h1>
+        </div>
+        <p class="lead" data-reveal style="--d:2;max-width:34ch">You can hire us for one thing or bring us a larger project. Either way, we put together the people the work needs.</p>
+      </div>
+      <div class="svc-cards svc-cards--detail">
+        {SERVICES.map((s, i) => (
+          <article class="svc-card svc-card--detail" id={s.id} data-reveal style={`--d:${i}`}>
+            <span class="svc-glow" aria-hidden="true"></span>
+            <span class="svc-rim" aria-hidden="true"></span>
+            <div class="svc-card-top">
+              <ul class="svc-tags">{s.chips.map(c => <li>{c}</li>)}</ul>
+            </div>
+            <h2 class="svc-name">{s.title}</h2>
+            <p class="svc-sub" style="margin-bottom:14px;font-weight:600;color:var(--ink)">{s.short}</p>
+            <p class="svc-long">{s.long}</p>
+            <a class="text-link svc-link" href="/contact/">
+              <span class="roll"><span>Start a project</span></span>
+              <span class="svc-go" aria-hidden="true"><Arrow size={13} /><Arrow size={13} /></span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
